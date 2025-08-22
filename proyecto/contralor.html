@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="span">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contralor</title>
+    <link rel="stylesheet" href="archivos css/personero.css">
+</head>
+<body>
+    <div class="page-container">
+    <header>
+        <img class="logo" src="imagenes2/doble logo2025-04-22 161657.png">
+    </header>
+    <nav class="nav">
+        <ul class="nav__list">
+            <li class="nav__item">
+                <a href="index.html" class="nav__link">Inicio de sesion</a>
+            </li>
+            <li class="nav__item">
+                <a href="personero.html" class="nav__link">Personero</a>
+            </li>
+            <li class="nav__item">
+                <a href="contralor.html" class="nav__link">Contralor</a>
+            </li>
+            <li class="nav__item">
+                <a href="voto en blanco.html" class="nav__link">Voto en blanco</a>
+            </li>
+            <li class="nav__item">
+                <a href="Estadistiacas de votos.html" class="nav__link">Estadisticas de los votos</a>
+            </li>
+        </ul>
+    </nav>
+    <div class="content">
+        <h2>Escoge a tu contralor</h2>
+    </div>
+    <div>
+        <div class="block-level">
+        </div>
+    </div>
+    </div>
+    <footer>
+        <p class="parafito">ALTRUISMO Y COMUNICACION</p>
+    </footer>
+<script>
+async function cargar() {
+    const res = await fetch("/candidatos/personero");
+    const datos = await res.json();
+    const cont = document.getElementById("lista");
+    if(!datos || datos.length===0){ cont.innerHTML="<p>No hay personeros</p>"; return; }
+        cont.innerHTML = datos.map(c => `
+    <div style="margin:10px;padding:6px;border:1px solid #ccc">
+        <h3>${c.nombre}</h3>
+        <p>${c.email}</p>
+        <p>${c.mensaje || ""}</p>
+        ${c.foto? `<img src="${c.foto}" width="120">` : ""}
+    </div>
+`).join("");
+}
+document.addEventListener("DOMContentLoaded", cargar);
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Postulación</title>
+    <link rel="stylesheet" href="archivos css/pagina web personero.css">
+</head>
+<body>
+<header>
+    <img class="logo" src="imagenes2/doble logo2025-04-22 161657.png">
+</header>
+
+<nav class="nav">
+    <ul class="nav__list">
+    <li class="nav__item"><a href="index.html" class="nav__link">Inicio de sesión</a></li>
+    </ul>
+</nav>
+<main>
+    <form id="form-candidato">
+    <label>Nombre: <input type="text" id="nombre" required></label><br>
+    <label>Email: <input type="email" id="email" required></label><br>
+    <label>Foto (URL): <input type="text" id="foto"></label><br>
+    <label>Cargo:
+    <select id="cargo" required>
+        <option value="personero">Personero</option>
+        <option value="contralor">Contralor</option>
+    </select>
+    </label><br>
+    <label>Mensaje:<br>
+        <textarea id="mensaje" required></textarea>
+    </label><br>
+    <button type="submit">Enviar</button>
+</form>
+
+</main>
+<footer>
+    <p>ALTRUISMO Y COMUNICACIÓN</p>
+</footer>
+    <script src="archivos JS/Introduce la informacio.js"></script>
+</body>
+</html>
